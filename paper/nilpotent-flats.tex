@@ -1,0 +1,231 @@
+% Compile twice with pdfLaTeX. The drawing uses only TikZ primitives.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seven dimensions for binary nilpotent matrices of size five and rank three},
+ pdfauthor={},pdfproducer={},pdfcreator={},
+ pdfsubject={Computer-assisted proof. Anonymous preprint awaiting human review.},
+ pdfkeywords={nilpotent matrix, affine space, constant rank, binary field}}
+\setlength{\textwidth}{375pt}
+\setlength{\textheight}{587pt}
+\setlength{\oddsidemargin}{46pt}
+\setlength{\evensidemargin}{46pt}
+\raggedbottom
+\definecolor{sea}{RGB}{0,101,96}
+\definecolor{navy}{RGB}{24,53,79}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ok}{\mathcal G}
+\newcommand{\file}[1]{\texttt{#1}}
+\begin{document}
+\title[Binary nilpotent matrices of size five]{Seven dimensions for binary nilpotent\\ matrices of size five and rank three}
+\author{Anonymous}
+\date{31 December 2026}
+\subjclass[2020]{15A30, 15A03}
+\keywords{Affine space, nilpotent matrix, constant rank, binary field}
+\begin{abstract}
+The largest affine subspace of $5\times5$ matrices over $\F$ consisting of nilpotents of rank three has dimension seven. This answers the question left in Section 10.2 of a preprint of J.~Nicolas. We reduce a hypothetical eight-dimensional family to translates of a space of $4\times4$ matrices. Each translate needs a choice of last rows. Their linear parts must agree modulo a fixed row space. Two exhaustive computations find no such choice.
+\end{abstract}
+\maketitle
+\section{The binary case}
+For a field $K$, let $d_K(n,r)$ be the greatest dimension of an affine space of nilpotent $n\times n$ matrices all of rank $r$. Calamai and Rubei \cite[Conjecture 2.10]{CR} proposed the value $r(2n-r-3)/2$ for sufficiently large fields. Nicolas \cite[Theorem 1.2]{N} proved a more general rank-interval result for $|K|>r+1$. The field size matters. In size five and rank three that formula gives six, but seven is possible over the binary field.
+
+\begin{theorem}\label{main}
+One has $d_{\F}(5,3)=7$.
+\end{theorem}
+
+Nicolas \cite[Section 10.2, pp.~44--47]{N} left the alternatives seven, eight and nine. His Proposition 10.3 gives the upper bound seven when all matrices kill a common nonzero vector or their images lie in a common hyperplane. We impose neither condition.
+
+\subsection*{Lower bound}
+The example from \cite[Proposition 3.2 and p.~44]{N} is
+\[
+\begin{pmatrix}
+0&t&a&b&c\\
+0&0&1+t&d&e\\
+0&0&0&1&f\\
+0&0&0&0&1\\
+0&0&0&0&0
+\end{pmatrix},\qquad t,a,b,c,d,e,f\in\F .
+\]
+The last two columns contribute two independent pivots in rows three and four. The second and third columns span a line for either value of $t$. Strict upper triangularity gives nilpotence, and the seven parameters are independent. To prove the upper bound it suffices to exclude dimension eight, since every larger affine space contains one of that dimension.
+
+\newpage
+\section{One vector and its fibres}
+Write $E=\F^5$. Suppose $\cS=A+V\subseteq\End(E)$ has dimension eight and every member is nilpotent of rank three. A \emph{label} at $x$ is a vector $Mx$ as $M$ ranges over $\cS$.
+
+\begin{lemma}\label{inc}
+For some nonzero $x$, the zero label occurs and $u=\dim Vx\le3$. There is a complement $H$ to $\F x$ containing all the labels.
+\end{lemma}
+\begin{proof}
+Count pairs $(M,x)$ with $M\in\cS$, $x\ne0$ and $Mx=0$. A two-dimensional kernel supplies three nonzero vectors, giving $256\cdot3=768$ pairs. If each of the 31 vectors occurred at most 16 times, there would be at most 496 pairs. All nonempty fibres of the evaluation at a fixed $x$ have size $2^{8-\dim Vx}$. Hence some zero fibre has size at least 32. Take a member of that fibre as the new $A$. The labels then form $U=Vx$. If $x\in U$ some member fixes $x$, which contradicts nilpotence. Extend a basis of $U$ to a basis of the required hyperplane.
+\end{proof}
+
+In $E=H\oplus\F x$ all matrices of $\cS$ have the form
+\begin{equation}\label{eq:block}
+ M(a,P,r)=\begin{pmatrix} P & a\\ r&0\end{pmatrix},
+ \qquad a\in U,\quad P\in\End(H),\quad r\in H^* .
+\end{equation}
+Let $\ok(a,P)$ consist of the rows $r$ for which \eqref{eq:block} has rank three and fifth power zero. This tests nilpotence exactly in size five. Denote the projection of the zero fibre to its corner $P$ by $A_0+D$. Define
+\[
+ R=\{r\in H^*:M(0,0,r)\in V\},\qquad d=\dim D,\qquad t=\dim R.
+\]
+
+\begin{lemma}\label{dim}
+One has $u+d+t=8$, $R\subseteq U^\perp$, and $4\le d\le8$.
+\end{lemma}
+\begin{proof}
+Apply rank-nullity first to the label map on $V$, then to the corner map on its kernel. The last kernel consists precisely of the pure rows from $R$.
+For any two rows $r,s\in\ok(a,P)$ the values $ra$ and $sa$ agree. Indeed the coefficient of $z^3$ in $\det(zI-M)$ is the sum of the principal minors of size two. Those meeting the last index contribute $-ra$, and the other terms depend only on $P$. This coefficient is zero by nilpotence. Adding a pure row to any member leaves it admissible. Thus every row in $R$ vanishes on $U$, so $t\le4-u$.
+\end{proof}
+
+\newpage
+\section{One linear map for all labels}
+For a subspace $R$ put
+\[
+ G_R(a,P)=\{r\in H^*:r+R\subseteq\ok(a,P)\}.
+\]
+This set is a union of entire $R$-cosets. All label fibres are translates of the kernel of evaluation on $V$, so the direction space of every projected fibre is the same $D$.
+
+\begin{proposition}\label{lift}
+There exists a linear map $L:D\to H^*$ such that for each $a\in U$ some $P_a\in\End(H)$ and $r_a\in H^*$ satisfy
+\begin{equation}\label{eq:lift}
+     r_a+L(B)\in G_R(a,P_a+B) \quad\text{for every }B\in D .
+\end{equation}
+At $a=0$ the corner $P_0$ can be fixed to $A_0$.
+\end{proposition}
+\begin{proof}
+The map from $\{N\in V:Nx=0\}$ to $D$ taking the corner is onto. Choose a linear section. It sends $B$ to $M(0,B,L(B))$ for a linear $L$. At each label choose just one member $M(a,P_a,r_a)$ of its fibre. Add the section and every pure row from $R$. All resulting matrices lie in $\cS$, giving \eqref{eq:lift}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+\foreach \yy/\lab/\lo/\hi in {63/0/{A_0,r_0}/{A_0+B,r_0+L(B)},19/a/{P_a,r_a}/{P_a+B,r_a+L(B)}}{
+  \node[anchor=east,text=navy] at (47,\yy) {label $\lab$};
+  \fill[navy!6] (56,\yy-12) rectangle (125,\yy+12);
+  \node at (90,\yy) {$\lo$};
+  \draw[sea,->,line width=.85pt] (130,\yy)--(202,\yy)
+      node[midway,above=1pt,fill=white,inner sep=1pt] {$+(B,L(B))$};
+  \fill[sea!9] (207,\yy-12) rectangle (343,\yy+12);
+  \node at (275,\yy) {$\hi$};
+}
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\footnotesize\textbf{Figure 1.} Each box records a corner and a row modulo $R$. The offsets on the left can differ. The same increment must work on both lines.}
+\end{center}
+
+We allow the offsets at different labels to be unrelated. This weakens the test and keeps every genuine family. Moreover, replacing $P_a$ by $P_a+C$ for $C\in D$ and $r_a$ by $r_a+L(C)$ preserves \eqref{eq:lift}. It is enough to try one representative of each translate. Only $L$ modulo $R$ matters, so its values on an ordered basis may be taken from any fixed transversal for $H^*/R$.
+
+\subsection*{The three anchors}
+At label zero the rank of \eqref{eq:block} differs from $\rk P$ by at most one, and $P$ is nilpotent. Its rank is two or three. The only Jordan types are $(4)$, $(3,1)$ and $(2,2)$. A change of basis on $H$ puts $A_0$ into one of these three forms and transports $U,D,R,L$ with it. Thus fixing each form in turn covers the problem.
+
+\newpage
+\section{Exhausting the projected spaces}
+We describe the finite computation in enough detail to reproduce it with a different enumeration order. All vector additions in this section are bitwise exclusive-or operations.
+
+\subsection*{Local table}
+There are $2^{24}$ triples $(a,P,r)$. Exactly $214\,200$ satisfy the rank and power tests. At label zero there are $3\,990$ possible corners. Put $\mathcal P=\{P:\ok(0,P)\ne\emptyset\}$. For each of the three anchors $A_0$, enumerate all linear spaces $D$ of dimensions four through eight for which
+\[
+                        A_0+D\subseteq\mathcal P .
+\]
+This condition is hereditary under passage to subspaces.
+
+\subsection*{Corner directions}
+Pack the corner as a 16-bit word. At a partial space $D_i$ keep the ordered list of the least nonzero coset representatives $v$ such that $A_0+v+D_i\subseteq\mathcal P$, excluding the zero coset and representatives no larger than the last basis choice. Start with $D_0=0$. On adjoining $v$, retain a later representative $w$ precisely when
+\[
+        w<w+v\quad\text{in integer order},\qquad
+        A_0+w+v+D_i\subseteq\mathcal P .
+\]
+Here $w+v$ denotes binary addition. Earlier pivot positions are zero in both words. Each old coset minimum has these positions zero because toggling a leading bit from one to zero reduces a word. The order test sets the new pivot position to zero in $w$. The containment checks the newly added half of the translate. Every target space has a unique greedy sequence, obtained by taking its least word outside the current span. These words survive the tests, and no two such sequences reach the same space.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Type of $A_0$ & $d=4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+$(4)$   & $6\,667$ & $336$ & 4 & 0 & 0\\
+$(3,1)$ & $11\,343$ & $424$ & 4 & 0 & 0\\
+$(2,2)$ & $20\,210$ & $1\,488$ & 24 & 0 & 0\\
+\midrule
+Total & $38\,220$ & $2\,248$ & 32 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Offsets}
+For each $u\in\{0,1,2,3\}$ take all subspaces $U$ of dimension $u$ and $R$ of dimension $8-u-d$ in the respective four-spaces. Discard impossible dimensions. At $a=0$ use only $A_0$. For $a\ne0$ try each translate of $D$. A projected origin $P$ survives if $G_R(a,P+B)$ is nonempty for every $B\in D$. Drop a tuple if any required label has no surviving origin. This test does not yet require affine choices of rows.
+
+\newpage
+\section{Testing the common linear part}
+Fix a surviving tuple $(A_0,D,U,R)$ and a basis $B_1,\ldots,B_d$ of $D$. At depth $i$ the linear map $L$ is fixed on $D_i=\langle B_1,\ldots,B_i\rangle$. Retain at each label every projected origin $P$ with its nonempty set of row offsets
+\[
+ T_i(a,P)=\bigcap_{B\in D_i}\bigl(G_R(a,P+B)+L(B)\bigr).
+\]
+Initially $T_0=G_R(a,P)$. For each trial $h=L(B_{i+1})$, intersect $T_i$ with
+\[
+ \bigcap_{B\in D_i}\bigl(G_R(a,P+B+B_{i+1})+L(B)+h\bigr).
+\]
+This is exactly $T_{i+1}$, since the two halves partition $D_{i+1}$. Drop the branch only if some label loses every origin. At the last depth a surviving branch would satisfy \eqref{eq:lift}. The computations give the following totals over the three anchors. Only nonempty initial rows are shown.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+$d$ & $u$ & $t$ & Offsets & Zero label alone & All labels\\
+\midrule
+4&2&2&488&40&0\\
+4&3&1&96&84&0\\
+5&0&3&148&0&0\\
+5&1&2&48&0&0\\
+5&2&1&96&48&0\\
+5&3&0&388&388&0\\
+6&0&2&32&0&0\\
+6&2&0&32&32&0\\
+\midrule
+\multicolumn{3}{@{}l}{Total}&$1\,328$&592&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle count tests \eqref{eq:lift} only for $a=0$ on those same tuples. In particular, all 388 tuples in the $(5,3,0)$ row admit a lift at zero. None works across all labels. These are counts of tuples, with no division by stabilizer orders.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Lemma~\ref{inc} gives a distinguished vector. Lemma~\ref{dim} and the three Jordan types put the resulting tuple in the search. Proposition~\ref{lift} requires a common linear part. The last column excludes this. The construction in Section~1 therefore attains the maximum.
+\end{proof}
+Classifying the extremal families and determining the corresponding bounds in larger sizes are separate questions.
+
+\newpage
+\section{Verification and scope}
+The proofs and the programs use the same block condition \eqref{eq:block}. The two programs have no shared search code. Their intermediate counts, including those for dimensions zero through three, agree. Each run starts from the local matrix tests, without lists of admissible spaces as inputs.
+
+\subsection*{Formal reduction}
+In \file{formal/Reduction.lean}, \file{Five.incidence} proves the evaluation bound. The lemma \file{Five.pair\_rule} gives the equal row evaluations in Lemma~\ref{dim} by comparing the powers of two maps differing by a map into $\F x$. The theorem \file{Five.common\_lift} constructs the shared linear map by a section. Finally \file{Five.reduction} starts from any affine eight-space on a binary five-space, assumes rank three and fifth power zero for each member, and derives the normalized data and \eqref{eq:lift}. The choice of Jordan representatives and the finite exclusion are outside the formal proof.
+
+\subsection*{Executable checks}
+The first implementation, \file{search.cpp}, packs columns, tests kernel size four, and applies the matrix five times to each basis vector. It skips nonzero trace, checks the pair rule on the entire table and verifies all 128 members of the example. An allowable set of rows is a 16-bit mask. The program retains the least representative of each whole row coset. These representatives form a subspace, obtained by setting the leading positions of a row basis in echelon form to zero. Hence adding them implements addition in the quotient.
+
+The second implementation, \file{crosscheck.cpp}, puts the distinguished coordinate first. It packs rows, uses Gaussian elimination, and tests the fourth power without a trace filter. A nilpotent of rank three has largest Jordan block of size at most four. This program builds reduced bases with least-significant pivots first, tries all 16 increments and keeps all row offsets individually. A discrepancy in the counts would invalidate the reported cross-check.
+
+\subsection*{Status and reproducibility}
+The accompanying README gives commands, dependencies and expected output. This is a computer-assisted proof. AI tools generated the proof, manuscript and both programs in the same investigation. The computations have not been certified by Lean. Human mathematical review and peer review are pending.
+
+\begin{thebibliography}{CR}
+\bibitem{CR} S. Calamai and E. Rubei,
+\emph{On the dimension of affine subspaces of nilpotent matrices},
+Linear Algebra Appl. \textbf{752} (2027), 152--170.
+\href{https://doi.org/10.1016/j.laa.2026.08.015}{\texttt{doi:10.1016/j.laa.2026.08.015}}.
+\bibitem{N} J. Nicolas,
+\emph{The Calamai--Rubei conjecture on affine spaces of nilpotent matrices of constant rank},
+preprint, 22 November 2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.24448224}{\texttt{doi:10.5281/zenodo.24448224}}.
+\end{thebibliography}
+\end{document}

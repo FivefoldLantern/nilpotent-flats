@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Please cite the preprint. Include the commit when referring to proof files or programs.
+title: Seven dimensions for binary nilpotent matrices of size five and rank three
+type: software
+authors:
+- name: Anonymous
+repository-code: https://github.com/FivefoldLantern/nilpotent-flats
+url: https://fivefoldlantern.github.io/papers/nilpotent-flats/
+abstract: Over the field with two elements, the largest affine space of five-by-five nilpotent
+  matrices of constant rank three has dimension seven. This answers the question in Section 10.2
+  of a preprint by J. Nicolas. We reduce the upper bound to a finite search for a common linear
+  map. Two implementations exclude every candidate, without assuming a common kernel vector or
+  a common hyperplane containing all images.
+keywords:
+- linear algebra
+- nilpotent matrices
+- affine spaces
+- constant rank
+- binary field
+preferred-citation:
+  type: unpublished
+  title: Seven dimensions for binary nilpotent matrices of size five and rank three
+  authors:
+  - name: Anonymous
+  year: 2026
+  url: https://fivefoldlantern.github.io/papers/nilpotent-flats/
+  notes: AI-generated preprint. Human review pending.
