@@ -37,21 +37,33 @@ The three totals count tuples of an anchor and three subspaces. They count the s
 - [crosscheck.cpp](crosscheck.cpp) puts the distinguished coordinate first and uses row packing, elimination, fourth powers, reduced bases and all row increments. The programs share the mathematical reduction. Neither imports search code or tables from the other.
 - [compare.py](compare.py) checks counts. It needs only the Python standard library.
 
-## Check the formal reduction
+## Check the theorem in Lean
 
-[Reduction.lean](formal/Reduction.lean) proves the incidence bound, a row constraint and the existence of one linear part shared by all labels. The main theorem `Five.reduction` starts from a hypothetical eight-dimensional affine space. The choice of Jordan representatives, the finite exclusion and the construction attaining dimension seven remain outside the Lean proof.
+[Five.seven](formal/Seven.lean) states that the set of possible affine dimensions has greatest element seven. It quantifies over any two-element field and any five-dimensional vector space. An affine space is written as a translate of a linear subspace of endomorphisms. The hypotheses use rank and nilpotence directly. [Attainment](formal/Attainment.lean) constructs the seven-dimensional family. [Dimension](formal/Dimension.lean) restricts any larger family to dimension eight and uses stabilization of kernels to obtain the fifth-power test.
+
+The PDF describes the original reduction and two C++ searches. The Lean extension below proves the upper bound with its own finite checks. It does not take the C++ results or the reported counts as assumptions.
+
+1. [Reduction](formal/Reduction.lean) proves the incidence bound and the existence of a common linear part. [Coordinates](formal/Coordinates.lean) and [Bridge](formal/Bridge.lean) transport every such family to binary coordinates, including changes of basis and origin.
+2. [Planes](formal/Planes.lean) and [Truth](formal/Truth.lean) compute the necessary row masks in parallel over all 65,536 corners at each of 256 column and row pairs. The rank test uses the third binary digit of the kernel count. Four kernel elements always pass. The proof only needs this implication.
+3. [Explore](formal/Explore.lean) and [Coverage](formal/Coverage.lean) justify the pivot recursion and deletion of equivalent choices. [Anchors](formal/Anchors.lean) checks changes of basis for the first points and directions. The three starting points use codes 72, 20 and 315. The certificate includes the transformations and their inverses, so no Jordan classification is assumed.
+4. [Lifts](formal/Lifts.lean) rules out a shared lift by testing necessary row counts and common increments. [Last](formal/Last.lean) checks the terminal lists. [Seven](formal/Seven.lean) identifies those lists with the outputs certified by the search. Their 562, 583 and 5 entries count cases after changing coordinates and pruning. They measure a different stage from the C++ tables.
+
+The encoded lists are untrusted input. Lean checks their coverage and all the exclusions by kernel reduction. These checks can take considerable time and memory. For a serial run, set `LEAN_NUM_THREADS=1` in the shell before building and replaying, especially when checking the eighteen submodules of `Last`.
 
 With elan installed, use the pinned Lean 4.33.0 toolchain and Mathlib revision recorded in [lakefile.toml](formal/lakefile.toml) and [lake-manifest.json](formal/lake-manifest.json). A fresh checkout needs network access for dependencies and the optional binary cache.
 
 ```sh
 cd formal
-lake exe cache get Mathlib.LinearAlgebra.Dual.Lemmas Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Tactic.Linarith Mathlib.Tactic.Module Mathlib.Tactic.NormNum
-lake build Reduction
-lake env lean Reduction.lean
-lake env leanchecker -v Reduction
+lake exe cache get Mathlib.LinearAlgebra.Dual.Lemmas Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Tactic.Linarith Mathlib.Tactic.Module Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+lake build Seven
+lake env lean Seven.lean
+lake env leanchecker -v Reduction Attainment BinaryTest Coordinates Setup Planes ShiftMask Truth Explore Catalog Prepare
+lake env leanchecker -v Batch72 Batch20 Batch315 Coverage Anchors
+lake env leanchecker -v Lifts Last
+lake env leanchecker -v Bridge Dimension Seven
 ```
 
-The file prints the axioms for `Five.incidence`, `Five.common_lift`, `Five.pair_rule` and `Five.reduction`. Each uses only `propext`, `Classical.choice` and `Quot.sound`. The kernel replay should report `replaying Reduction` and exit successfully.
+The final module prints the axioms for `Five.Test.no_picture`, `Five.upper`, `Five.attainment` and `Five.seven`. Each report should list only `propext`, `Classical.choice` and `Quot.sound`. The replay commands include the submodules of `Coordinates` and `Last`. The formal statement does not classify extremizers or certify the intermediate counts printed by the two programs.
 
 ## Manuscript
 
