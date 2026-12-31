@@ -63,7 +63,41 @@ lake env leanchecker -v Lifts Last
 lake env leanchecker -v Bridge Dimension Seven
 ```
 
-The final module prints the axioms for `Five.Test.no_picture`, `Five.upper`, `Five.attainment` and `Five.seven`. Each report should list only `propext`, `Classical.choice` and `Quot.sound`. The replay commands include the submodules of `Coordinates` and `Last`. The formal statement does not classify extremizers or certify the intermediate counts printed by the two programs.
+The final module prints the axioms for `Five.Test.no_picture`, `Five.upper`, `Five.attainment` and `Five.seven`. Each report should list only `propext`, `Classical.choice` and `Quot.sound`. The replay commands include the submodules of `Coordinates` and `Last`. The main theorem determines the greatest dimension. The classification of extremizers remains open here.
+
+## Check the intermediate counts in Lean
+
+The separate Counts target checks both tables in the paper. It also verifies all 128 distinct parameter choices in the example and the local census of 214,200 admissible triples and 3,990 zero-label corners. The checks are memory intensive. Run them one at a time from the same formal directory. To limit parallel work use `export LEAN_NUM_THREADS=1` in a POSIX shell or `$env:LEAN_NUM_THREADS="1"` in PowerShell.
+
+~~~sh
+lake build Counts
+lake env lean AuditCounts.lean
+lake env leanchecker -v Population Parameters Marked Stabilizers OffsetCore ConstantRows Dir16912x0 Dir16912x1 Dir16912x2 Dir16912x3
+lake env leanchecker -v Dir16912x4 Dir16912x5 Dir16912x6 Dir16912x7 Dir16912x8 Dir16912x9 Dir16912x10 Dir16912x11 Dir16912x12 Dir16912x13
+lake env leanchecker -v Dir16912x14 Dir16912x15 Dir16912x16 Dir16912x17 Dir528x0 Dir528x1 Dir528x2 Dir528x3 Dir528x4 Dir528x5
+lake env leanchecker -v Dir528x6 Dir528x7 Dir528x8 Dir528x9 Dir528x10 Dir528x11 Dir528x12 Dir528x13 Dir16400x0 Dir16400x1
+lake env leanchecker -v Dir16400x2 Projections Rows16912x0 Rows16912x1 Rows16912x2 Rows16912x3 Rows16912x4 Rows16912x5 Rows16912x6 Rows16912x7
+lake env leanchecker -v Rows16912x8 Rows16912x9 Rows16912x10 Rows16912x11 Rows16912x12 Rows16912x13 Rows16912x14 Rows16912x15 Rows16912x16 Rows16912x17
+lake env leanchecker -v Rows528x0 Rows528x1 Rows528x2 Rows528x3 Rows528x4 Rows528x5 Rows528x6 Rows528x7Unit0 Rows528x7Unit1 Rows528x7Unit2
+lake env leanchecker -v Rows528x7Unit3 Rows528x7Unit4 Rows528x7Unit5 Rows528x7Unit6 Rows528x7Unit7 Rows528x7Unit8 Rows528x7Unit9 Rows528x7Unit10 Rows528x7Unit11 Rows528x7Unit12
+lake env leanchecker -v Rows528x7Unit13 Rows528x7Unit14 Rows528x7 Rows528x8 Rows528x9 Rows528x10 Rows528x11 Rows528x12 Rows528x13 Rows16400x0
+lake env leanchecker -v Rows16400x1Unit0 Rows16400x1Unit1 Rows16400x1Unit2 Rows16400x1Unit3 Rows16400x1Unit4 Rows16400x1Unit5 Rows16400x1Unit6 Rows16400x1Unit7 Rows16400x1Unit8 Rows16400x1Unit9
+lake env leanchecker -v Rows16400x1Unit10 Rows16400x1Unit11 Rows16400x1Unit12 Rows16400x1Unit13 Rows16400x1Unit14 Rows16400x1Unit15 Rows16400x1Unit16 Rows16400x1Unit17 Rows16400x1Unit18 Rows16400x1Unit19
+lake env leanchecker -v Rows16400x1Unit20 Rows16400x1Unit21 Rows16400x1Unit22 Rows16400x1Unit23 Rows16400x1Unit24 Rows16400x1Unit25 Rows16400x1Unit26 Rows16400x1Unit27 Rows16400x1Unit28 Rows16400x1Unit29
+lake env leanchecker -v Rows16400x1Unit30 Rows16400x1Unit31 Rows16400x1Unit32 Rows16400x1Unit33 Rows16400x1Unit34 Rows16400x1Unit35 Rows16400x1Unit36 Rows16400x1Unit37 Rows16400x1Unit38 Rows16400x1Unit39
+lake env leanchecker -v Rows16400x1Unit40 Rows16400x1Unit41 Rows16400x1Unit42 Rows16400x1Unit43 Rows16400x1Unit44 Rows16400x1Unit45 Rows16400x1Unit46 Rows16400x1 Rows16400x2Unit0 Rows16400x2Unit1
+lake env leanchecker -v Rows16400x2Unit2 Rows16400x2Unit3 Rows16400x2Unit4 Rows16400x2Unit5 Rows16400x2Unit6 Rows16400x2Unit7 Rows16400x2Unit8 Rows16400x2Unit9 Rows16400x2Unit10 Rows16400x2Unit11
+lake env leanchecker -v Rows16400x2Unit12 Rows16400x2Unit13 Rows16400x2Unit14 Rows16400x2Unit15 Rows16400x2Unit16 Rows16400x2Unit17 Rows16400x2 OffsetTotals Rows528x10Case0 Rows528x10Case1
+lake env leanchecker -v Rows528x10Case2 Rows528x10Case3 Rows528x10Case4 Rows528x10Case5 Rows528x10Case6 Rows528x10Case7 Rows528x10Case8
+~~~
+
+[Population](formal/Population.lean) checks both implications between the row mask and the exact rank and power tests. [Parameters](formal/Parameters.lean) packs the entries in the displayed family. Each of the 128 parameter words gives a distinct pair consisting of the final column and the corner. The final row vanishes.
+
+[Marked](formal/Marked.lean) groups potential first directions into stabilizer orbits. [Stabilizers](formal/Stabilizers.lean) checks transformations fixing the three anchors in the paper's column convention. Their codes are 16912, 528 and 16400. For each orbit, count only spaces avoiding earlier orbits. If the orbit has size e and a space meets it in k nonzero vectors, mark one such vector. By transitivity, counting the spaces through a chosen vector with weight e/k recovers the unmarked count. The checker verifies the orbit, the quotient and the complete list of extensions for each batch. [Projections](formal/Projections.lean) joins the batches and sums by dimension. There are no projections of dimension seven or eight.
+
+[OffsetCore](formal/OffsetCore.lean) generates subspaces of the four-bit space, tests cosets for every allowed offset and searches for a common linear part at zero. [ConstantRows](formal/ConstantRows.lean) proves that attempting a constant lift first preserves the test. A simultaneous lift would have to pass the obstruction test in [Lifts](formal/Lifts.lean). In the zero-dimensional label case the two lift tests coincide. [OffsetTotals](formal/OffsetTotals.lean) adds the weighted contributions in order of increasing projected dimension and then increasing label dimension. The totals are 1,328 tuples, 592 admitting a lift at zero and none admitting one at all labels.
+
+The audit visits all 167 supplemental modules. The kernel checks the stated equalities and finite tests. The interpretation of the enumeration, including the orbit weighting and its correspondence to the printed rows, still calls for mathematical review. The two C++ implementations remain independent checks of these numbers.
 
 ## Manuscript
 
